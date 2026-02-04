@@ -134,57 +134,126 @@ public class DoctorController {
         view.displayMessages();
     }
 
+    /**
+     * Xóa Doctor khỏi hệ thống dựa theo Doctor Code
+     */
     public void deleteDoctor() {
+
+        // Nhập Doctor Code cần xóa
         String code = view.getCode();
+
+        /**
+         * Kiểm tra Doctor Code (key) có tồn tại trong doctorMap hay không Nếu
+         * không tồn tại thì không thể xóa → hiển thị lỗi và dừng hàm
+         */
         if (!doctorMap.containsKey(code)) {
             view.setError("Doctor code doesn’t exist.");
             view.displayErrorMessages();
             return;
         }
+
+        /**
+         * remove(code) dùng để xóa Doctor khỏi Map theo key Nếu xóa thành công
+         * thì remove trả về value (Doctor) khác null
+         */
         if (doctorMap.remove(code) != null) {
+            // Xóa thành công
             view.setMess("Doctor deleted successfully!");
             view.displayMessages();
         } else {
+            // Trường hợp xóa không thành công (hiếm khi xảy ra)
             view.setError("Delete false");
             view.displayErrorMessages();
         }
     }
 
+    /**
+     * Tìm kiếm Doctor theo Doctor Code, Name hoặc Specialization
+     */
     public void searchDoctor() {
+
+        // Nhập từ khóa tìm kiếm từ người dùng
         String input = view.getKeySearch();
+
+        /**
+         * Tạo Map result để lưu kết quả tìm kiếm Không làm thay đổi danh sách
+         * doctorMap ban đầu
+         */
         Map<String, Doctor> result = new HashMap<>();
+
+        /**
+         * Duyệt toàn bộ danh sách Doctor trong doctorMap values() dùng để lấy
+         * tất cả Doctor (value)
+         */
         for (Doctor doctor : doctorMap.values()) {
+
+            // Kiểm tra từ khóa có xuất hiện trong code, name hoặc specialization hay không
             if (doctor.getCode().toLowerCase().contains(input.toLowerCase())
                     || doctor.getName().toLowerCase().contains(input.toLowerCase())
                     || doctor.getSpecialization().toLowerCase().contains(input.toLowerCase())) {
+
+                // Nếu thỏa điều kiện thì thêm Doctor vào danh sách kết quả
+                // key là Doctor Code, value là Doctor
                 result.put(doctor.getCode(), doctor);
             }
         }
+
+        /**
+         * Nếu không có kết quả phù hợp thì hiển thị lỗi
+         */
         if (result.isEmpty()) {
             view.setError("No matching doctors found.");
             view.displayErrorMessages();
         } else {
+            /**
+             * Tạo Controller tạm để hiển thị danh sách kết quả Nhằm tái sử dụng
+             * hàm displayAllDoctors() và không ảnh hưởng đến danh sách gốc
+             */
             DoctorController manager = new DoctorController();
             manager.setDoctorMap(result);
             manager.displayAllDoctors();
         }
     }
 
+    /**
+     * Hiển thị toàn bộ danh sách Doctor trong hệ thống
+     */
     public void displayAllDoctors() {
+
+        /**
+         * Kiểm tra danh sách Doctor có rỗng hay không Nếu rỗng thì hiển thị lỗi
+         */
         if (doctorMap.isEmpty()) {
             view.setError("List is empty!");
             view.displayErrorMessages();
             return;
         }
-        String strHeader = String.format("%-10s %-20s %-20s %-10s", "Code", "Name",
-                "Specialization", "Availability");
+
+        // Tạo tiêu đề bảng hiển thị
+        String strHeader = String.format(
+                "%-10s %-20s %-20s %-10s",
+                "Code", "Name", "Specialization", "Availability"
+        );
         view.setHeader(strHeader);
+
+        /**
+         * Sử dụng StringBuilder để nối chuỗi hiệu quả Duyệt toàn bộ Doctor
+         * trong Map và đưa vào body
+         */
         StringBuilder body = new StringBuilder();
         for (Doctor doctor : doctorMap.values()) {
-            body.append(String.format("%-10s %-20s %-20s %-10s\n", doctor.getCode(), doctor.getName(),
-                    doctor.getSpecialization(), doctor.getAvailability()));
+            body.append(String.format(
+                    "%-10s %-20s %-20s %-10s\n",
+                    doctor.getCode(),
+                    doctor.getName(),
+                    doctor.getSpecialization(),
+                    doctor.getAvailability()
+            ));
         }
+
+        // Gửi dữ liệu sang View để hiển thị
         view.setBody(body.toString());
         view.displayDoctors();
     }
+
 }
