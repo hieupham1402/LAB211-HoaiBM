@@ -16,67 +16,60 @@ import view.ShoppingView;
 public class ShoppingController {
 
     public void run() {
+        // (4) Tạo đối tượng ShoppingView để làm việc với người dùng (input/output)
         ShoppingView view = new ShoppingView();
         view.showTitleBill();
-        /**
-         * Khởi tạo biến numberOfBills và view sẽ gọi hàm getNumberOfBills của package view
-         * sau đó tạo mảng bills và cho numberOfBills là giá trị của mảng
-         * sử dụng vòng for để lặp lấy giá trị người dùng nhập từ bàn phím 
-         * ví dụ người dùng nhập 2  thì sẽ lặp lại 2 lần 
-         * sau đó gán bills[i] = view.getBillValue để nhập từng giá trị của bill 
-         * vì người dùng nhập 2 lần nên 
-         * 1. lặp lần 1 - nhập 100$
-         * 2. lặp lần 2 - nhập 200$
-         * lần 3 - k thỏa mãn giá trị của người dùng nhập (2)
-         * thoát vòng lặp và lưu giá trị vào numberOfBills
-         */
+
+        // (6) Gọi view.getNumberOfBills() để người dùng nhập số lượng bill
+        // Ví dụ: người dùng nhập 2
         int numberOfBills = view.getNumberOfBills();
+
+        // (7) Khởi tạo mảng bills với kích thước bằng numberOfBills
         int[] bills = new int[numberOfBills];
+
+        // (8) Dùng vòng lặp for để nhập giá trị cho từng bill
+        // Nếu numberOfBills = 2 thì vòng lặp chạy 2 lần
         for (int i = 0; i < numberOfBills; i++) {
+            // (9) Mỗi lần lặp gọi view.getBillValue(i)
+            // Ví dụ:
+            //  - Lần 1: nhập bill[0] = 100
+            //  - Lần 2: nhập bill[1] = 200
             bills[i] = view.getBillValue(i);
         }
-        /**
-         * Khởi tạo biến walletAmount để lấy số dư HIỆN CÓ của người dùng 
-         * gọi getWalletValue() để nhập số dư 
-         * 
-         */
+
+        // (10) Gọi view.getWalletValue() để nhập số tiền hiện có trong ví
         int walletAmount = view.getWalletValue();
-        /**
-         * Khởi tạo person truyền vào mảng bills đã nhập ở trên ( line 34)
-         * new 1 Wallet và truyền walletAmount (số dư trong ví người dùng)
-         */
+
+        // (11) Tạo đối tượng Person
+        // bills: danh sách các bill
+        // Wallet: chứa số tiền hiện có của người dùng
         Person person = new Person(bills, new Wallet(walletAmount));
-        /**
-         * tạo biến total và gọi hàm calcTotal 
-         * sau đó person đc khởi tạo ở trên sẽ trả về 1 mảng bill  tính tổng số tiền mà bill đó phải trả
-         * 
-         */
+
+        // (12) Gọi hàm calcTotal() để tính tổng tiền của tất cả bill
+        // Truyền vào mảng bill lấy từ person
         int total = calcTotal(person.getBills());
-        /**
-         * sau khi tính xg sẽ gọi hàm showResult của view
-         * truyền vào biên total - tổng giá trị của bill
-         * và payMoney truyền vào walletAmout và total
-         * WalletAmout là số dư của khách và total là tiền cần trả
-         * kiểm tra xong sẽ hiển thị hết quả xem có mua đc hay k
-         */
+        
+        // (14) Hiển thị kết quả ra màn hình
         view.showResult(total, payMoney(walletAmount, total));
     }
-    /**
-     * tạo total = 0
-     * và sử dụng vòng for để duyệt các phần tử có trong mảng bill 
-     * @param bills
-     * @return 
-     */
+
+    
     public int calcTotal(int[] bills) {
+        //Khởi tạo biến total để lưu tổng tiền
         int total = 0;
+        
+        //Duyệt từng bill trong mảng bills
         for (int bill : bills) {
+            //Cộng dồn giá trị từng bill vào total
             total = total + bill;
         }
-        //trả về tổng giá trị của bill ví dụ tổng bill = 900$
+        //Trả về tổng tiền của tất cả bill
         return total;
     }
 
-    //truyền vào số dư và total kiểm tra xem số dư >= total thì đc phép mua
+    // (13) Gọi payMoney(walletAmount, total)
+    // Nếu walletAmount >= total → true (mua được)
+    // Ngược lại → false (không mua được)
     public boolean payMoney(int amount, int total) {
         return amount >= total;
     }
