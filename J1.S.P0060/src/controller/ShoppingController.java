@@ -43,6 +43,7 @@ public class ShoppingController {
         // (11) Tạo đối tượng Person
         // bills: danh sách các bill
         // Wallet: chứa số tiền hiện có của người dùng
+        //khởi tạo wallet = cách dùng từ khóa new truyền walletAmount
         Person person = new Person(bills, new Wallet(walletAmount));
 
         // (12) Gọi hàm calcTotal() để tính tổng tiền của tất cả bill
