@@ -88,7 +88,6 @@ public class DoctorController {
      * Update thông tin Doctor dựa theo Doctor Code
      */
     public void updateDoctor() {
-
         // Nhập Doctor Code để tìm Doctor cần cập nhật trong doctorMap
         // Nếu không tồn tại thì hiển thị lỗi
         String code = view.getCode();
@@ -176,8 +175,7 @@ public class DoctorController {
         String input = view.getKeySearch();
 
         /**
-         * Tạo Map result để lưu kết quả tìm kiếm Không làm thay đổi danh sách
-         * doctorMap ban đầu
+         * Tạo Map result để lưu kết quả tìm kiếm Không làm thay đổi danh sách doctorMap ban đầu
          */
         Map<String, Doctor> result = new HashMap<>();
 
@@ -186,7 +184,6 @@ public class DoctorController {
          * tất cả Doctor (value)
          */
         for (Doctor doctor : doctorMap.values()) {
-
             // Kiểm tra từ khóa có xuất hiện trong code, name hoặc specialization hay không
             if (doctor.getCode().toLowerCase().contains(input.toLowerCase())
                     || doctor.getName().toLowerCase().contains(input.toLowerCase())
