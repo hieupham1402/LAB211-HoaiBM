@@ -101,7 +101,10 @@ public class Doctor implements Serializable {
      * Dùng để hiển thị khi in ra màn hình
      */
     @Override
-    public String toString() {
-        return "Doctor{" + code + ", " + name + ", " + specialization + ", " + availability + '}';
-    }
+public String toString() {
+    return "Code: " + code +
+           ", Name: " + name +
+           ", Specialization: " + specialization +
+           ", Availability: " + availability;
+}
 }
