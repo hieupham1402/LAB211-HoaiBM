@@ -6,6 +6,7 @@
 package controller;
 
 import model.Person;
+import model.ShoppingService;
 import model.Wallet;
 import view.ShoppingView;
 
@@ -15,8 +16,15 @@ import view.ShoppingView;
  */
 public class ShoppingController {
 
+    private ShoppingView view;
+    private ShoppingService service;
+
+    public ShoppingController(){
+        service = new ShoppingService();
+        view = new ShoppingView();
+    }
+    
     public void run() {
-        ShoppingView view = new ShoppingView();
         System.out.println("======= Shopping program ==========");
         int numberOfBills = view.getNumberOfBills();
         int[] bills = new int[numberOfBills];
@@ -24,21 +32,12 @@ public class ShoppingController {
             bills[i] = view.getBillValue(i);
         }
         int walletAmount = view.getWalletValue();
-
+        Wallet wallet = new Wallet(walletAmount);
         Person person = new Person(bills, new Wallet(walletAmount));
-        int total = calcTotal(person.getBills());
-        view.showResult(total, payMoney(walletAmount,total));
+        int total = service.calcTotal(person.getBills());
+        
+        boolean canPay = service.payMoney(person.getWallet(), total);
+        view.showResult(total, canPay);
     }
 
-    public int calcTotal(int[] bills) {
-        int total = 0;
-        for (int bill : bills) {
-            total += bill;
-        }
-        return total;
-    }
-
-    public boolean payMoney(int amount, int total) {
-        return amount >= total;
-    }
 }

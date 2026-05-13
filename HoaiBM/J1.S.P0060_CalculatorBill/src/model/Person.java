@@ -22,4 +22,17 @@ public class Person {
     public int[] getBills() {
         return bills;
     }
+
+    public void setBills(int[] bills) {
+        this.bills = bills;
+    }
+
+    public Wallet getWallet() {
+        return wallet;
+    }
+
+    public void setWallet(Wallet wallet) {
+        this.wallet = wallet;
+    }
+    
 }
